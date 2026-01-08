@@ -1,0 +1,16 @@
+Compiling 6 files with Solc 0.8.30
+Solc 0.8.30 finished in 1.21s
+Compiler run successful!
+
+Ran 8 tests for test/EuroToken.t.sol:EuroTokenTest
+[PASS] test_BurnFromWorks_WithAllowance() (gas: 76596)
+[PASS] test_BurnWorks() (gas: 66534)
+[PASS] test_DecimalsIs6() (gas: 8071)
+[PASS] test_NameAndSymbol() (gas: 18720)
+[PASS] test_NonOwnerCannotMint() (gas: 14513)
+[PASS] test_OwnerCanMint() (gas: 59306)
+[PASS] test_OwnerIsSet() (gas: 10223)
+[PASS] test_TransferWorks() (gas: 93373)
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 15.73ms (20.66ms CPU time)
+
+Ran 1 test suite in 41.86ms (15.73ms CPU time): 8 tests passed, 0 failed, 0 skipped (8 total tests)

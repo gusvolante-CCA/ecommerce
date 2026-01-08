@@ -1,0 +1,56 @@
+No files changed, compilation skipped
+
+Ran 12 tests for test/ShoppingCart.t.sol:ShoppingCartTest
+[PASS] test_AddSameProductTwice() (gas: 188699)
+[PASS] test_AddToCart() (gas: 171799)
+[PASS] test_CalculateTotal() (gas: 294175)
+[PASS] test_ClearCart() (gas: 235524)
+[PASS] test_GetCartItemCount() (gas: 291294)
+[PASS] test_MultipleCustomerCarts() (gas: 330952)
+[PASS] test_RemoveFromCart() (gas: 135474)
+[PASS] test_RevertWhen_AddToCartInsufficientStock() (gas: 49720)
+[PASS] test_RevertWhen_AddToCartZeroQuantity() (gas: 18885)
+[PASS] test_RevertWhen_RemoveNonExistentItem() (gas: 20241)
+[PASS] test_RevertWhen_UpdateQuantityInsufficientStock() (gas: 177600)
+[PASS] test_UpdateQuantity() (gas: 188646)
+Suite result: ok. 12 passed; 0 failed; 0 skipped; finished in 24.61ms (15.76ms CPU time)
+
+Ran 11 tests for test/CompanyRegistry.t.sol:CompanyRegistryTest
+[PASS] test_ActivateCompany() (gas: 248913)
+[PASS] test_DeactivateCompany() (gas: 228004)
+[PASS] test_GetAllCompanies() (gas: 450327)
+[PASS] test_GetCompanyByAddress() (gas: 244658)
+[PASS] test_RegisterCompany() (gas: 245640)
+[PASS] test_RevertWhen_GetNonExistentCompany() (gas: 19584)
+[PASS] test_RevertWhen_NonOwnerDeactivate() (gas: 232816)
+[PASS] test_RevertWhen_NonOwnerRegister() (gas: 18239)
+[PASS] test_RevertWhen_RegisterDuplicateAddress() (gas: 237709)
+[PASS] test_RevertWhen_RegisterWithEmptyName() (gas: 21245)
+[PASS] test_RevertWhen_RegisterWithZeroAddress() (gas: 19141)
+Suite result: ok. 11 passed; 0 failed; 0 skipped; finished in 23.56ms (14.32ms CPU time)
+
+Ran 6 tests for test/Integration.t.sol:IntegrationTest
+[PASS] test_CompletePurchaseFlow() (gas: 1185722)
+[PASS] test_CustomerInvoiceHistory() (gas: 1268434)
+[PASS] test_GetInvoiceItems() (gas: 838013)
+[PASS] test_InsufficientBalanceFailure() (gas: 643181)
+[PASS] test_MultipleCompaniesFlow() (gas: 1976673)
+[PASS] test_StockValidation() (gas: 787646)
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 23.58ms (24.30ms CPU time)
+
+Ran 12 tests for test/ProductCatalog.t.sol:ProductCatalogTest
+[PASS] test_AddProduct() (gas: 366134)
+[PASS] test_DeactivateProduct() (gas: 357866)
+[PASS] test_DecreaseStock() (gas: 370110)
+[PASS] test_GetAllProducts() (gas: 690514)
+[PASS] test_GetProductsByCompany() (gas: 655408)
+[PASS] test_IsProductAvailable() (gas: 368280)
+[PASS] test_RevertWhen_AddProductNotCompanyOwner() (gas: 47601)
+[PASS] test_RevertWhen_AddProductWithZeroPrice() (gas: 47667)
+[PASS] test_RevertWhen_DecreaseStockInsufficientStock() (gas: 351654)
+[PASS] test_RevertWhen_UpdateProductNotOwner() (gas: 368333)
+[PASS] test_UpdateProduct() (gas: 390067)
+[PASS] test_UpdateStock() (gas: 378541)
+Suite result: ok. 12 passed; 0 failed; 0 skipped; finished in 23.52ms (22.35ms CPU time)
+
+Ran 4 test suites in 86.13ms (95.27ms CPU time): 41 tests passed, 0 failed, 0 skipped (41 total tests)

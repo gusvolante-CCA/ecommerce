@@ -498,3 +498,21 @@ Ver [SCRIPTS.md](SCRIPTS.md) para documentación completa de scripts.
 - [DEPLOYMENT.md](DEPLOYMENT.md) - Guía de deployment manual
 - [TROUBLESHOOTING.md](TROUBLESHOOTING.md) - Solución de problemas
 - [DEPLOYED_ADDRESSES.md](DEPLOYED_ADDRESSES.md) - Direcciones de contratos (auto-generado)
+
+## Testing Status (Student Note)
+
+This project includes basic deployment and functional testing.
+
+### Implemented
+- Full end-to-end functional testing on Anvil
+- Real ERC20 approve + payment flow
+- Invoice creation and balance verification via `cast`
+- UI validation (Admin, Customer, Orders, Payment Gateway)
+
+### Pending / Future Improvements
+- Add unit tests for each core contract (CompanyRegistry, ProductCatalog, etc.)
+- Expand Integration.t.sol with automated purchase flows
+- Add negative test cases (reverts, insufficient balance, invalid approvals)
+- Add refund edge cases
+
+These improvements were identified and intentionally left as future work.

@@ -26,6 +26,7 @@ interface InvoiceItem {
 export default function OrdersPage() {
   const { provider, signer, chainId, address, isConnecting } = useWallet();
   const ecommerce = useContract('ecommerce', provider, signer, chainId);
+
   const [invoices, setInvoices] = useState<Invoice[]>([]);
   const [selectedInvoice, setSelectedInvoice] = useState<bigint | null>(null);
   const [invoiceItems, setInvoiceItems] = useState<InvoiceItem[]>([]);
@@ -34,9 +35,7 @@ export default function OrdersPage() {
   useEffect(() => {
     const loadInvoices = async () => {
       if (!ecommerce || !address) {
-        if (!isConnecting) {
-          setLoading(false);
-        }
+        if (!isConnecting) setLoading(false);
         return;
       }
 
@@ -57,12 +56,16 @@ export default function OrdersPage() {
   const loadInvoiceDetails = async (invoiceId: bigint) => {
     if (!ecommerce) return;
 
+    // Expandir SIEMPRE (aunque falle la carga de items)
+    setSelectedInvoice(invoiceId);
+
     try {
       const items = await ecommerce.getInvoiceItems(invoiceId);
       setInvoiceItems(items);
-      setSelectedInvoice(invoiceId);
     } catch (error) {
       console.error('Error loading invoice items:', error);
+      // limpiar para que no queden items viejos
+      setInvoiceItems([]);
     }
   };
 
@@ -118,7 +121,9 @@ export default function OrdersPage() {
 
         {invoices.length === 0 ? (
           <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-8 text-center">
-            <p className="text-gray-500 dark:text-gray-400 mb-4">You haven't placed any invoices yet</p>
+            <p className="text-gray-500 dark:text-gray-400 mb-4">
+              You haven't placed any invoices yet
+            </p>
             <Link
               href="/products"
               className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700"
@@ -148,69 +153,103 @@ export default function OrdersPage() {
                   </th>
                 </tr>
               </thead>
+
               <tbody className="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
-                {invoices.map((invoice) => (
-                  <Fragment key={invoice.invoiceId.toString()}>
-                    <tr key={invoice.invoiceId.toString()} className="hover:bg-gray-50 dark:hover:bg-gray-700">
-                      <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-white">
-                        INV-{invoice.invoiceId.toString()}
-                      </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
-                        {formatDate(invoice.timestamp)}
-                      </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm font-semibold text-gray-900 dark:text-white">
-                        €{formatPrice(invoice.totalAmount)}
-                      </td>
-                      <td className="px-6 py-4 whitespace-nowrap">
-                        <span
-                          className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
-                            invoice.isPaid
-                              ? 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200'
-                              : 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200'
-                          }`}
-                        >
-                          {invoice.isPaid ? 'Paid' : 'Pending'}
-                        </span>
-                      </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm">
-                        <button
-                          onClick={() => loadInvoiceDetails(invoice.invoiceId)}
-                          className="text-indigo-600 dark:text-indigo-400 hover:text-indigo-900 dark:hover:text-indigo-300"
-                        >
-                          {selectedInvoice === invoice.invoiceId ? 'Hide Details' : 'View Details'}
-                        </button>
-                      </td>
-                    </tr>
-                    {selectedInvoice === invoice.invoiceId && (
-                      <tr>
-                        <td colSpan={5} className="px-6 py-4 bg-gray-50 dark:bg-gray-900">
-                          <div className="space-y-2">
-                            <h4 className="font-semibold text-gray-900 dark:text-white mb-3">Order Items:</h4>
-                            {invoiceItems.map((item, idx) => (
-                              <div
-                                key={idx}
-                                className="flex justify-between items-center py-2 border-b border-gray-200 dark:border-gray-700 last:border-0"
-                              >
-                                <div>
-                                  <span className="font-medium text-gray-900 dark:text-white">{item.productName}</span>
-                                  <span className="text-gray-500 dark:text-gray-400 ml-2">
-                                    x {item.quantity.toString()}
-                                  </span>
-                                </div>
-                                <div className="text-right">
-                                  <div className="text-gray-900 dark:text-white">€{formatPrice(item.totalPrice)}</div>
-                                  <div className="text-sm text-gray-500 dark:text-gray-400">
-                                    €{formatPrice(item.unitPrice)} each
-                                  </div>
-                                </div>
-                              </div>
-                            ))}
-                          </div>
+                {invoices.map((invoice) => {
+                  const isSelected =
+                    selectedInvoice?.toString() === invoice.invoiceId.toString();
+
+                  return (
+                    <Fragment key={invoice.invoiceId.toString()}>
+                      <tr className="hover:bg-gray-50 dark:hover:bg-gray-700">
+                        <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-white">
+                          INV-{invoice.invoiceId.toString()}
+                        </td>
+
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
+                          {formatDate(invoice.timestamp)}
+                        </td>
+
+                        <td className="px-6 py-4 whitespace-nowrap text-sm font-semibold text-gray-900 dark:text-white">
+                          €{formatPrice(invoice.totalAmount)}
+                        </td>
+
+                        <td className="px-6 py-4 whitespace-nowrap">
+                          <span
+                            className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                              invoice.isPaid
+                                ? 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200'
+                                : 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200'
+                            }`}
+                          >
+                            {invoice.isPaid ? 'Paid' : 'Pending'}
+                          </span>
+                        </td>
+
+                        <td className="px-6 py-4 whitespace-nowrap text-sm">
+                          <button
+                            onClick={() => {
+                              console.log(
+                                'CLICK invoice',
+                                invoice.invoiceId.toString(),
+                                'isSelected:',
+                                isSelected
+                              );
+
+                              if (isSelected) {
+                                setSelectedInvoice(null);
+                                setInvoiceItems([]);
+                                return;
+                              }
+
+                              loadInvoiceDetails(invoice.invoiceId);
+                            }}
+                            className="text-indigo-600 dark:text-indigo-400 hover:text-indigo-900 dark:hover:text-indigo-300"
+                          >
+                            {isSelected ? 'Hide Details' : 'View Details'}
+                          </button>
                         </td>
                       </tr>
-                    )}
-                  </Fragment>
-                ))}
+
+                      {isSelected && (
+                        <tr>
+                          <td colSpan={5} className="px-6 py-4 bg-gray-50 dark:bg-gray-900">
+                            <div className="space-y-2">
+                              <h4 className="font-semibold text-gray-900 dark:text-white mb-3">
+                                Order Items:
+                              </h4>
+
+                              {invoiceItems.map((item, idx) => (
+                                <div
+                                  key={idx}
+                                  className="flex justify-between items-center py-2 border-b border-gray-200 dark:border-gray-700 last:border-0"
+                                >
+                                  <div>
+                                    <span className="font-medium text-gray-900 dark:text-white">
+                                      {item.productName}
+                                    </span>
+                                    <span className="text-gray-500 dark:text-gray-400 ml-2">
+                                      x {item.quantity.toString()}
+                                    </span>
+                                  </div>
+
+                                  <div className="text-right">
+                                    <div className="text-gray-900 dark:text-white">
+                                      €{formatPrice(item.totalPrice)}
+                                    </div>
+                                    <div className="text-sm text-gray-500 dark:text-gray-400">
+                                      €{formatPrice(item.unitPrice)} each
+                                    </div>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </td>
+                        </tr>
+                      )}
+                    </Fragment>
+                  );
+                })}
               </tbody>
             </table>
           </div>
