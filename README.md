@@ -2,6 +2,9 @@
 
 Sistema de comercio electrónico descentralizado usando Ethereum, con tokens estables (EURT) para pagos.
 
+## Leer STUDENT_NOTE.md
+Por favor complementar info con lectura de STUDENT_NOTE.md
+
 ## Estructura del Proyecto
 
 - **[sc-ecommerce/](sc-ecommerce/)** - Smart contracts del e-commerce
