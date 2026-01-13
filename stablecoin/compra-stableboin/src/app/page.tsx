@@ -5,7 +5,7 @@ import EuroTokenPurchase from './components/EuroTokenPurchase';
 const EUROTOKEN_CONTRACT_ADDRESS = process.env.NEXT_PUBLIC_EUROTOKEN_CONTRACT_ADDRESS;
 
 export default function Home() {
-  const testPaymentUrl = `http://localhost:6002/?merchant_address=0x70997970C51812dc3A010C7d01b50e0d17dc79C8&amount=10&invoice=TEST-001&date=${new Date().toISOString().split('T')[0]}&redirect=http://localhost:6001`;
+  const testPaymentUrl = `http://localhost:6002/?merchant_address=0x...&amount=10&invoice=TEST-001&date=${new Date().toISOString().split('T')[0]}&redirect=http://localhost:3001`;
 
   return (
     <div className="min-h-screen bg-gray-50 py-12 px-4">

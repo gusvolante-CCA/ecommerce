@@ -104,7 +104,7 @@ Give customers some EURT tokens to test:
 ```bash
 # Get EURO_TOKEN_ADDRESS from DEPLOYED_ADDRESSES.md
 cast send <EURO_TOKEN_ADDRESS> "mint(address,uint256)" \
-  0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC \
+  0x... \
   1000000000 \
   --rpc-url http://localhost:8545 \
   --private-key 0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80
@@ -119,7 +119,7 @@ This mints 1000 EURT (1000000000 = 1000 * 10^6 decimals) to the customer account
 1. Connect wallet in **web-admin**
 2. Go to "Companies"
 3. Register a new company:
-   - Address: `0x70997970C51812dc3A010C7d01b50e0d17dc79C8` (Account #1)
+   - Address: `0x...` (Account #1)
    - Name: "Tech Store"
    - Description: "Electronics"
 

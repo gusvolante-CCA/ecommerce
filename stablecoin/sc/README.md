@@ -138,13 +138,13 @@ forge script script/DeployEuroToken.s.sol:DeployEuroToken --rpc-url http://local
 export TOKEN_ADDRESS=<address_from_deploy>
 
 # 4. Mint 1000 EURT (1000000000 con 6 decimales)
-cast send $TOKEN_ADDRESS "mint(address,uint256)" 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266 1000000000 --rpc-url http://localhost:8545 --private-key 0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80
+cast send $TOKEN_ADDRESS "mint(address,uint256)" 0x... 1000000000 --rpc-url http://localhost:8545 --private-key 0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80
 
 # 5. Ver balance
-cast call $TOKEN_ADDRESS "balanceOf(address)(uint256)" 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266 --rpc-url http://localhost:8545
+cast call $TOKEN_ADDRESS "balanceOf(address)(uint256)" 0x... --rpc-url http://localhost:8545
 
 # 6. Transfer 100 EURT a otra cuenta
-cast send $TOKEN_ADDRESS "transfer(address,uint256)" 0x70997970C51812dc3A010C7d01b50e0d17dc79C8 100000000 --rpc-url http://localhost:8545 --private-key 0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80
+cast send $TOKEN_ADDRESS "transfer(address,uint256)" 0x... 100000000 --rpc-url http://localhost:8545 --private-key 0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80
 ```
 
 ## Testing

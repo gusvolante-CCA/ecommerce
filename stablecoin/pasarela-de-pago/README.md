@@ -298,7 +298,7 @@ Este proyecto es privado.
 Para reportar problemas o solicitar características, contacta al equipo de desarrollo.
 
 
-http://localhost:3002/?merchant_address=0x70997970C51812dc3A010C7d01b50e0d17dc79C8&address_customer=0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266&amount=100.50&invoice=INV-001&date=2025-10-14&redirect=https://miapp.com/success
+http://localhost:3002/?merchant_address=0x...&address_customer=0x...&amount=100.50&invoice=INV-001&date=2025-10-14&redirect=https://miapp.com/success
 
 
-http://localhost:3002/?merchant_address=0x70997970C51812dc3A010C7d01b50e0d17dc79C8&address_customer=0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266&amount=100.50&invoice=INV-001&date=2025-10-14&redirect=https://miapp.com/success
+http://localhost:3002/?merchant_address=0x...&address_customer=0x...&amount=100.50&invoice=INV-001&date=2025-10-14&redirect=https://miapp.com/success

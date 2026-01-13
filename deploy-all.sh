@@ -32,7 +32,7 @@ RPC_URL="${RPC_URL:-http://localhost:8545}"
 
 echo -e "${BLUE}📋 Configuration:${NC}"
 echo -e "  RPC URL: ${RPC_URL}"
-echo -e "  Deployer: 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266"
+echo -e "  Deployer: 0x..."
 echo ""
 
 # ============================================================================
@@ -240,7 +240,7 @@ cat > "${SCRIPT_DIR}/DEPLOYED_ADDRESSES.md" << EOF
 cast call ${ECOMMERCE_MAIN} "owner()" --rpc-url http://localhost:8545
 
 # Check EuroToken balance
-cast call ${EURO_TOKEN_ADDRESS} "balanceOf(address)" 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266 --rpc-url http://localhost:8545
+cast call ${EURO_TOKEN_ADDRESS} "balanceOf(address)" 0x... --rpc-url http://localhost:8545
 \`\`\`
 
 ## Mint Test EURT
@@ -248,7 +248,7 @@ cast call ${EURO_TOKEN_ADDRESS} "balanceOf(address)" 0xf39Fd6e51aad88F6F4ce6aB88
 \`\`\`bash
 # Mint 1000 EURT to customer account
 cast send ${EURO_TOKEN_ADDRESS} "mint(address,uint256)" \\
-  0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC 1000000000 \\
+  0x... 1000000000 \\
   --rpc-url http://localhost:8545 \\
   --private-key 0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80
 \`\`\`
@@ -256,15 +256,15 @@ cast send ${EURO_TOKEN_ADDRESS} "mint(address,uint256)" \\
 ## Default Anvil Accounts
 
 **Account #0 (Owner):**
-- Address: \`0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266\`
+- Address: \`0x...\`
 - Private Key: \`0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80\`
 
 **Account #1 (Company):**
-- Address: \`0x70997970C51812dc3A010C7d01b50e0d17dc79C8\`
+- Address: \`0x...\`
 - Private Key: \`0x59c6995e998f97a5a0044966f0945389dc9e86dae88c7a8412f4603b6b78690d\`
 
 **Account #2 (Customer):**
-- Address: \`0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC\`
+- Address: \`0x...\`
 - Private Key: \`0x5de4111afa1a4b94908f83103eb1f1706367c2e68ca870fc3fb9a804cdab365a\`
 EOF
 
@@ -288,7 +288,7 @@ echo -e "     ${BLUE}cd web-customer && npm run dev -- -p 3001${NC}"
 echo ""
 echo -e "  ${GREEN}3.${NC} Mint test EURT for testing:"
 echo -e "     ${BLUE}cast send ${EURO_TOKEN_ADDRESS} \"mint(address,uint256)\" \\${NC}"
-echo -e "     ${BLUE}  0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC 1000000000 \\${NC}"
+echo -e "     ${BLUE}  0x... 1000000000 \\${NC}"
 echo -e "     ${BLUE}  --rpc-url http://localhost:8545 \\${NC}"
 echo -e "     ${BLUE}  --private-key ${PRIVATE_KEY}${NC}"
 echo ""
