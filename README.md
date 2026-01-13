@@ -516,3 +516,14 @@ This project includes basic deployment and functional testing.
 - Add refund edge cases
 
 These improvements were identified and intentionally left as future work.
+
+## Environment variables (.env.local)
+
+For security, `.env.local` files are not committed to the repository.
+To run locally, copy the example files and fill values based on your local Anvil deployment:
+
+- `web-admin/.env.example` → `web-admin/.env.local`
+- `web-customer/.env.example` → `web-customer/.env.local`
+- `stablecoin/pasarela-de-pago/.env.example` → `stablecoin/pasarela-de-pago/.env.local`
+
+After deploying contracts locally, paste the new contract addresses into each `.env.local`.

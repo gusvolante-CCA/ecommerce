@@ -6,3 +6,5 @@
 
 
 /forge-report.txt
+!.env.example
+!.env.sample
